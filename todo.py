@@ -10,6 +10,25 @@ def view_tasks():
         print("No tasks available.")
         return
 
+    completed_count = 0
+    pending_count = 0
+
+    print("\n===== YOUR TASKS =====")
+
+    for i, task in enumerate(tasks, start=1):
+        if task["completed"]:
+            status = "Completed"
+            completed_count += 1
+        else:
+            status = "Pending"
+            pending_count += 1
+
+        print(f"{i}. {task['task']} [{status}]")
+
+    print("\n===== TASK SUMMARY =====")
+    print(f"Total Tasks: {len(tasks)}")
+    print(f"Completed: {completed_count}")
+    print(f"Pending: {pending_count}")
     print("\nYour Tasks:")
     for i, task in enumerate(tasks, start=1):
         status = "Completed" if task["completed"] else "Pending"
