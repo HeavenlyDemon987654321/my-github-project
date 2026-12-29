@@ -1,1 +1,2 @@
 Commit 1: First one
+Commit 2: Second one
