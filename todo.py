@@ -1,10 +1,14 @@
 tasks = []
 
 def add_task():
-    task = input("Enter a task: ")
+    task = input("Enter a task: ").strip()
+
+    if not task:
+        print("Error: Task cannot be empty!")
+        return
+
     tasks.append({"task": task, "completed": False})
     print("Task added successfully!")
-
 def view_tasks():
     if not tasks:
         print("No tasks available.")
